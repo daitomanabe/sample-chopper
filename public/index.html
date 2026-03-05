@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sample Chopper</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <h1 class="logo">SAMPLE CHOPPER</h1>
+        <div class="header-right">
+            <select id="sample-select" class="sample-select">
+                <option value="">-- Select Sample --</option>
+            </select>
+            <div class="info-bar" id="info-bar">
+                <span id="info-series">--</span>
+                <span id="info-bpm">--</span>
+                <span id="info-bars">--</span>
+                <span id="info-duration">--</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Waveform display -->
+    <div class="waveform-container">
+        <canvas id="waveform-canvas"></canvas>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls-section">
+        <!-- Row 1: Slicing + Mode + Bar Range -->
+        <div class="controls-row">
+            <div class="control-group">
+                <span class="control-label">Slicing</span>
+                <div class="btn-group">
+                    <button class="method-btn active" data-method="grid" id="method-grid-btn">Grid</button>
+                    <button class="method-btn" data-method="transient" id="method-transient-btn">Transient</button>
+                </div>
+            </div>
+            <div class="control-sep"></div>
+            <div class="control-group" id="mode-controls">
+                <span class="control-label">Mode</span>
+                <div class="btn-group">
+                    <button class="mode-btn active" data-mode="eighth">8th</button>
+                    <button class="mode-btn" data-mode="sextuplet">Triplet</button>
+                    <button class="mode-btn" data-mode="mixed">Mixed</button>
+                </div>
+            </div>
+            <div class="control-sep" id="bar-range-sep" style="display:none;"></div>
+            <div class="control-group" id="bar-range-container" style="display:none;">
+                <span class="control-label">Bars</span>
+                <select id="bar-range-select" class="bar-range-select"></select>
+            </div>
+            <div class="control-sep"></div>
+            <div class="control-group">
+                <span class="control-label">Length</span>
+                <div class="btn-group">
+                    <button class="length-btn active" data-repeat="1">x1</button>
+                    <button class="length-btn" data-repeat="2">x2</button>
+                    <button class="length-btn" data-repeat="4">x4</button>
+                </div>
+            </div>
+            <div class="controls-spacer"></div>
+            <div class="control-group action-buttons">
+                <button id="randomize-btn" class="action-btn">Shuffle</button>
+                <button id="reset-btn" class="action-btn">Reset</button>
+            </div>
+        </div>
+        <!-- Row 2: Sliders -->
+        <div class="controls-row controls-row-sub">
+            <div class="slider-group" id="sensitivity-group" style="display:none;">
+                <label>Sensitivity <span id="sensitivity-value">0.50</span></label>
+                <input type="range" id="sensitivity-slider" min="0" max="1" step="0.05" value="0.5">
+            </div>
+            <div class="slider-group" id="ratio-group" style="display:none;">
+                <label>Ratio <span id="ratio-value">8:8:8:8</span></label>
+                <input type="range" id="ratio-slider" min="0" max="1" step="0.25" value="1">
+            </div>
+            <div class="slider-group">
+                <label>Fade <span id="fade-value">3</span>ms</label>
+                <input type="range" id="fade-slider" min="0" max="20" step="1" value="3">
+            </div>
+        </div>
+    </div>
+
+    <!-- Slice grid -->
+    <div class="grid-section">
+        <div class="grid-row">
+            <label class="grid-label" id="original-label">Original</label>
+            <div class="grid" id="original-grid"></div>
+        </div>
+        <div class="grid-row">
+            <label class="grid-label" id="pattern-label">Pattern</label>
+            <div class="grid" id="pattern-grid"></div>
+        </div>
+    </div>
+
+    <!-- Transport -->
+    <div class="transport-section">
+        <button id="play-btn" class="transport-btn play-btn">&#9654; Play</button>
+        <button id="stop-btn" class="transport-btn stop-btn">&#9632; Stop</button>
+        <span class="transport-bpm" id="transport-bpm">BPM: --</span>
+        <button id="export-btn" class="transport-btn export-btn">&#8595; Export WAV</button>
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
